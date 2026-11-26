@@ -26,6 +26,12 @@ Todos son **esquemas aproximados** armados con las láminas de la carpeta de ven
 9. **Menú ☰:** modelos, plantas, exportar (PDF, imagen del plano, imagen 3D), superficies por ambiente y obra gruesa (ladrillo tradicional, sin precios).
 10. Los botones que flotan sobre el plano son de vidrio translúcido. Al arrastrar se vuelven más opacos para que el teléfono no se trabe.
 
+## Maqueta realista, recorrido automático y video (26/11/2026)
+- La maqueta 3D tiene luz de sol con sombras, cielo, pasto, vereda y árboles; materiales con textura y relieve (porcelanato, cerámico, madera, revoque); marcos y vidrios en las aberturas; muebles con detalle.
+- **Recorrido automático:** botón «Recorrido automático» en la barra de la maqueta o menú ☰ → «Ver recorrido». Entra por la puerta, pasa por cada ambiente, sube la escalera, recorre la planta alta y sale al balcón.
+- **Video:** menú ☰ → «Video del recorrido» → vertical (celular y redes) u horizontal. Se descarga en MP4, con el nombre del modelo al principio y al final y el nombre de cada ambiente.
+- **Calidad:** se elige sola según el equipo; se puede fijar en el menú ☰.
+
 ## Guardado
 Los cambios se guardan solos en el teléfono o computadora de quien los hace. No se comparten entre personas. «Volver al modelo original» (pide confirmar con un segundo toque) borra los cambios de ese modelo. Para mandar un plano: exportar PDF o imagen.
 
