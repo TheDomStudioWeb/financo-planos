@@ -21,8 +21,8 @@
   var head = document.createElement('header');
   head.className = 'fhead';
   head.innerHTML = '<div class="fin"><img src="img/financo-logo-blanco.png" alt="FINANCO Cooperativa de Vivienda Ltda." width="170" height="55"><span>Planos 3D · Comisión directiva</span></div>';
-  document.body.insertBefore(head, document.body.firstChild);
-  $('h1').textContent = 'Modelos de vivienda en 3D';
+  wrap.insertBefore(head, wrap.firstChild);
+  $('h1').textContent = 'Modelos de vivienda';
   $('.sub').style.display = 'none';
   $('#sample').style.display = 'none';
   var nota = document.querySelectorAll('.note'); nota = nota[nota.length - 1];
@@ -31,7 +31,7 @@
   // ── selector de modelos ─────────────────────────────────────────────
   var bar = document.createElement('section');
   bar.className = 'fmods';
-  wrap.insertBefore(bar, $('.viewbar'));
+  wrap.insertBefore(bar, head.nextSibling);
   var actual = null, timer = null;
   function clave(id) { return 'financo-planos-' + id; }
   function pintarBarra() {
@@ -44,7 +44,7 @@
       (m && m.id !== 'blanco' ? '<p class="faviso"><b>Esquema aproximado.</b> Armado a partir de las láminas ilustrativas de la carpeta de ventas; las medidas se ajustan con los planos de obra.</p>' : '') +
       '<div class="bar"><span class="cloud" id="fst">' + (guardado ? 'Tus cambios se guardan en este dispositivo.' : 'Modelo original.') + '</span>' +
       (guardado ? '<button class="ghost" id="frst">Volver al modelo original</button>' : '') + '</div>';
-    bar.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { abrir(b.dataset.m); }; });
+    bar.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { abrir(b.dataset.m); if (window.__p3dMenu && b.dataset.m !== 'blanco') window.__p3dMenu(false); }; });
     var r = $('#frst');
     if (r) r.onclick = function () {
       if (r.dataset.sure !== '1') { r.dataset.sure = '1'; r.textContent = '¿Seguro? Se pierden tus cambios'; return; }
@@ -58,6 +58,7 @@
     if (g) { try { data = JSON.parse(g); } catch (e) { data = null; } }
     if (!data) data = m.data();
     P3D.onChange = null;
+    $('h1').textContent = m.n;
     P3D.load(data, { name: m.n });
     P3D.onChange = function () {
       clearTimeout(timer);
@@ -74,7 +75,10 @@
   function entrar() {
     var gate = document.getElementById('fgate'); if (gate) gate.remove();
     document.body.classList.remove('locked');
+    var primera = !store.get('financo-planos-ultimo');
     abrir(store.get('financo-planos-ultimo') || (MOD[0] && MOD[0].id));
+    // la primera vez se abre el menú para que se vean los modelos
+    if (primera && window.__p3dMenu) setTimeout(function () { window.__p3dMenu(true); }, 400);
   }
   var ok = false; try { ok = sessionStorage.getItem('financo-planos-ok') === CFG.pinHash; } catch (e) {}
   if (!CFG.pinHash || ok) { entrar(); return; }

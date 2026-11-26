@@ -14,14 +14,17 @@ FINANCO Planos 3D es una app web aparte (no está dentro del Hub de FINANCO) que
 
 Todos son **esquemas aproximados** armados con las láminas de la carpeta de ventas. Las medidas se ajustan con los planos de obra. No reemplazan la documentación del arquitecto.
 
-## Cómo se usa
-1. Entrar con el PIN.
-2. Elegir el modelo arriba.
-3. Plano: tocar y arrastrar para mover, pellizcar para acercar. Herramientas: Pared, Curvar, Puerta, Ventana, Ambiente, Mueble, Mover, Girar, Editar, Baranda, Balcón, Techo, Escalera, Recortar tramo, Borrar, Deshacer.
-4. Plantas: botones Planta baja / Planta alta, «+ Planta arriba» y «+ Sótano».
-5. Maqueta 3D: arrastrar para girar. Botones Recorrer (caminar adentro, se sube por la escalera), Techo (mostrar u ocultar), Todas las plantas, Superior, 3/4 y Pantalla completa.
-6. Exportar: PDF (una página por planta), imagen del plano o imagen 3D.
-7. Debajo: superficies por ambiente y cantidades de obra gruesa (ladrillo tradicional, sin precios).
+## Cómo se usa (pantalla nueva, 26/11/2026)
+1. Entrar con el PIN. La primera vez se abre el menú con los modelos.
+2. **Cambiar de modelo:** tocar el nombre arriba o el botón ☰. Ahí están Dúplex 80 m², Dúplex Carmener y Proyecto en blanco, con su descripción y el aviso de esquema aproximado.
+3. **Plano:** ocupa toda la pantalla, con fondo crema y verde FINANCO. Se arrastra para mover y se pellizca para acercar.
+4. **Plantas:** píldoras arriba a la izquierda (Planta alta, Planta baja). El «+» abre las opciones de plantas.
+5. **2D · 3D · Recorrer:** arriba a la derecha. Recorrer permite caminar la casa y subir por la escalera.
+6. **Dock de abajo, por categorías:** Editar (seleccionar, mover, girar, borrar), Construir (pared, curvar, recortar, escalera), Aberturas (puerta, ventana, balcón, baranda), Interior (ambientes y muebles) y Techo.
+7. **Al tocar algo** con Seleccionar, aparece una hoja blanca abajo con sus medidas y opciones. La X la cierra.
+8. **En 3D:** abajo están Techo, Todas las plantas, 3/4, Superior y pantalla completa. El fondo de la maqueta es verde claro.
+9. **Menú ☰:** modelos, plantas, exportar (PDF, imagen del plano, imagen 3D), superficies por ambiente y obra gruesa (ladrillo tradicional, sin precios).
+10. Los botones que flotan sobre el plano son de vidrio translúcido. Al arrastrar se vuelven más opacos para que el teléfono no se trabe.
 
 ## Guardado
 Los cambios se guardan solos en el teléfono o computadora de quien los hace. No se comparten entre personas. «Volver al modelo original» (pide confirmar con un segundo toque) borra los cambios de ese modelo. Para mandar un plano: exportar PDF o imagen.
