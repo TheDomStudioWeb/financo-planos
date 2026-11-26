@@ -28,7 +28,7 @@ Todos son **esquemas aproximados** armados con las láminas de la carpeta de ven
 
 ## Maqueta realista, recorrido automático y video (26/11/2026)
 - La maqueta 3D tiene luz de sol con sombras, cielo, pasto, vereda y árboles; materiales con textura y relieve (porcelanato, cerámico, madera, revoque); marcos y vidrios en las aberturas; muebles con detalle.
-- **Recorrido automático:** botón «Recorrido automático» en la barra de la maqueta o menú ☰ → «Ver recorrido». Entra por la puerta, pasa por cada ambiente, sube la escalera, recorre la planta alta y sale al balcón.
+- **Recorrido automático:** botón «Recorrido automático» en la barra de la maqueta o menú ☰ → «Ver recorrido». Entra por la puerta, pasa por cada ambiente (en cada uno gira 360° para mostrarlo entero), sube la escalera, recorre la planta alta y sale al balcón. Dura alrededor de 1 minuto y medio.
 - **Video:** menú ☰ → «Video del recorrido» → vertical (celular y redes) u horizontal. Se descarga en MP4, con el nombre del modelo al principio y al final y el nombre de cada ambiente.
 - **Calidad:** se elige sola según el equipo; se puede fijar en el menú ☰.
 
