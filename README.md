@@ -29,7 +29,7 @@ Cada modelo se guarda solo en el navegador de quien lo usa (localStorage). «Vol
 ## Pendientes
 
 - Ajustar los modelos con los PDF de obra de cada tipología (hoy son esquemas a partir de las láminas de la carpeta de ventas).
-- Dúplex Carmener: falta el techo y la «proyección dormitorio».
+- Dúplex Carmener: falta la «proyección dormitorio».
 - Cantidades de obra gruesa: pendiente doble chequeo con FINANCO o el constructor.
 
 ---

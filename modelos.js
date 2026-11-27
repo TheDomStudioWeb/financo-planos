@@ -87,6 +87,8 @@
     stairs: [{ a: [0.55, 3.7], b: [0.55, 1.6], w: 0.9, t: 'U', turn: 'R', rk: 'madera', rh: 0.9 }]
   });
   var cpa = planta('Planta alta', 2.6, {
+    // techo a cuatro aguas que sigue la forma de la planta alta (incluye el ala a 45°)
+    roofs: [{ poly: [[6.45,-2.31],[8.66,-0.1],[3.92,4.63],[3.92,7.67],[-0.07,7.67],[-0.07,-0.07],[3.9,-0.07],[4.07,0.07]], ex: [0,0,0,0,0,0,0,0], x0: -0.07, y0: -2.31, x1: 8.66, y1: 7.67, t: 'cuatro', ax: 'y', dir: 'S', p: 30, e: 0.3, m: 'teja', r: 'semi' }],
     walls: [
       { a: [0, 0], b: [3.85, 0], o: [{ t: 'win', p: 2.9, w: 0.6, a: 0.6 }] },
       { a: [3.85, 0], b: Q1, o: [] },
