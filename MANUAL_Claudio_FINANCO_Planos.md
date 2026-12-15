@@ -49,3 +49,9 @@ Los cambios se guardan solos en el teléfono o computadora de quien los hace. No
 
 ## Contacto
 The DOM Studio Web · WhatsApp 261-3431216 · thedomstudioweb@gmail.com
+
+## Plano medido con Cinta Interior (15/12/2026)
+- Desde Cinta Interior (pestaña Plano), el botón «🏠 Abrir en Planos 3D» abre esta app con el plano medido como modelo **«Medido con Cinta»**, primero en la lista de modelos.
+- Paredes de 15 cm por su eje, paredes compartidas entre ambientes unidas en una sola, puertas y ventanas donde se marcaron y el nombre de cada ambiente. Muestra la fecha de la medición y la superficie sin paredes.
+- Se edita, amuebla, recorre y exporta igual que cualquier modelo. Los cambios se guardan en el celular; una medición nueva desde Cinta reemplaza la anterior.
+- Funciona en el mismo celular y navegador donde se midió (el plano pasa por el almacenamiento del navegador).

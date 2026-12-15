@@ -6,6 +6,15 @@
   var CFG = window.FINANCO_PLANOS_CFG || {};
   var MOD = window.FINANCO_MODELOS || [];
   var P3D = window.P3D;
+  // Plano medido con Cinta Interior (misma dirección thedomstudioweb.github.io: llega por el almacenamiento del navegador)
+  var CINTA = null;
+  try { CINTA = JSON.parse(localStorage.getItem('cinta-planos3d') || 'null'); } catch (e) { CINTA = null; }
+  if (CINTA && CINTA.data && CINTA.data.walls && CINTA.data.walls.length) {
+    MOD = [{ id: 'cinta', n: 'Medido con Cinta', d: (CINTA.nombre || 'Plano medido') + ' · medido con Cinta Interior el ' + new Date(CINTA.fecha).toLocaleDateString('es-AR') + (CINTA.superficie ? ' · ' + String(CINTA.superficie.toFixed(2)).replace('.', ',') + ' m² sin paredes' : ''), data: function () { return JSON.parse(JSON.stringify(CINTA.data)); } }].concat(MOD);
+    // una medición nueva reemplaza los cambios guardados de la anterior
+    try { if (localStorage.getItem('financo-planos-cinta-fecha') !== String(CINTA.fecha)) { localStorage.removeItem('financo-planos-cinta'); localStorage.setItem('financo-planos-cinta-fecha', String(CINTA.fecha)); } } catch (e) {}
+  }
+  var desdeCinta = location.hash === '#cinta' && !!CINTA;
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var store = {
@@ -41,7 +50,7 @@
       return '<button data-m="' + x.id + '" class="' + (x.id === actual ? 'on' : '') + '">' + esc(x.n) + '</button>';
     }).join('') + '</div>' +
       (m ? '<p class="fdesc">' + esc(m.d) + '</p>' : '') +
-      (m && m.id !== 'blanco' ? '<p class="faviso"><b>Esquema aproximado.</b> Armado a partir de las láminas ilustrativas de la carpeta de ventas; las medidas se ajustan con los planos de obra.</p>' : '') +
+      (m && m.id === 'cinta' ? '<p class="faviso"><b>Medido con el celular.</b> Paredes de 15 cm por su eje; puertas y ventanas donde se marcaron. Revisá y ajustá con Editar.</p>' : m && m.id !== 'blanco' ? '<p class="faviso"><b>Esquema aproximado.</b> Armado a partir de las láminas ilustrativas de la carpeta de ventas; las medidas se ajustan con los planos de obra.</p>' : '') +
       '<div class="bar"><span class="cloud" id="fst">' + (guardado ? 'Tus cambios se guardan en este dispositivo.' : 'Modelo original.') + '</span>' +
       (guardado ? '<button class="ghost" id="frst">Volver al modelo original</button>' : '') + '</div>';
     bar.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { abrir(b.dataset.m); if (window.__p3dMenu && b.dataset.m !== 'blanco') window.__p3dMenu(false); }; });
@@ -76,7 +85,8 @@
     var gate = document.getElementById('fgate'); if (gate) gate.remove();
     document.body.classList.remove('locked');
     var primera = !store.get('financo-planos-ultimo');
-    abrir(store.get('financo-planos-ultimo') || (MOD[0] && MOD[0].id));
+    abrir(desdeCinta ? 'cinta' : (store.get('financo-planos-ultimo') || (MOD[0] && MOD[0].id)));
+    if (desdeCinta) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     // la primera vez se abre el menú para que se vean los modelos
     if (primera && window.__p3dMenu) setTimeout(function () { window.__p3dMenu(true); }, 400);
   }
